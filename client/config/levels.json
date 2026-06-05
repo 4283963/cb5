@@ -1,0 +1,83 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "name": "防火墙突破",
+      "description": "突破初级防火墙，入侵目标服务器",
+      "reward": 100,
+      "timeLimit": 60,
+      "nodes": [
+        { "id": "start", "x": 100, "y": 300, "radius": 30, "type": "source", "security": 0, "name": "入口节点" },
+        { "id": "node1", "x": 300, "y": 200, "radius": 25, "type": "relay", "security": 1, "name": "中继节点A" },
+        { "id": "node2", "x": 300, "y": 400, "radius": 25, "type": "relay", "security": 1, "name": "中继节点B" },
+        { "id": "target", "x": 550, "y": 300, "radius": 35, "type": "target", "security": 2, "name": "目标服务器" }
+      ],
+      "validLinks": [
+        { "from": "start", "to": "node1" },
+        { "from": "start", "to": "node2" },
+        { "from": "node1", "to": "target" },
+        { "from": "node2", "to": "target" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "数据中心渗透",
+      "description": "穿越复杂网络拓扑，渗透核心数据中心",
+      "reward": 250,
+      "timeLimit": 90,
+      "nodes": [
+        { "id": "start", "x": 80, "y": 300, "radius": 30, "type": "source", "security": 0, "name": "入侵终端" },
+        { "id": "node1", "x": 220, "y": 150, "radius": 22, "type": "relay", "security": 1, "name": "边缘路由" },
+        { "id": "node2", "x": 220, "y": 450, "radius": 22, "type": "relay", "security": 1, "name": "交换机" },
+        { "id": "node3", "x": 380, "y": 220, "radius": 22, "type": "relay", "security": 2, "name": "防火墙A" },
+        { "id": "node4", "x": 380, "y": 380, "radius": 22, "type": "relay", "security": 2, "name": "防火墙B" },
+        { "id": "node5", "x": 520, "y": 300, "radius": 25, "type": "relay", "security": 3, "name": "核心交换机" },
+        { "id": "target", "x": 680, "y": 300, "radius": 35, "type": "target", "security": 4, "name": "核心数据库" }
+      ],
+      "validLinks": [
+        { "from": "start", "to": "node1" },
+        { "from": "start", "to": "node2" },
+        { "from": "node1", "to": "node3" },
+        { "from": "node2", "to": "node4" },
+        { "from": "node3", "to": "node5" },
+        { "from": "node4", "to": "node5" },
+        { "from": "node5", "to": "target" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "企业内网攻陷",
+      "description": "攻陷多层防护的企业内网系统",
+      "reward": 500,
+      "timeLimit": 120,
+      "nodes": [
+        { "id": "start", "x": 60, "y": 300, "radius": 28, "type": "source", "security": 0, "name": "VPN入口" },
+        { "id": "node1", "x": 180, "y": 120, "radius": 20, "type": "relay", "security": 1, "name": "DMZ服务器" },
+        { "id": "node2", "x": 180, "y": 300, "radius": 20, "type": "relay", "security": 1, "name": "Web服务器" },
+        { "id": "node3", "x": 180, "y": 480, "radius": 20, "type": "relay", "security": 1, "name": "邮件服务器" },
+        { "id": "node4", "x": 320, "y": 200, "radius": 22, "type": "relay", "security": 2, "name": "应用网关" },
+        { "id": "node5", "x": 320, "y": 400, "radius": 22, "type": "relay", "security": 2, "name": "认证服务器" },
+        { "id": "node6", "x": 460, "y": 150, "radius": 22, "type": "relay", "security": 3, "name": "文件服务器" },
+        { "id": "node7", "x": 460, "y": 300, "radius": 22, "type": "relay", "security": 3, "name": "域控制器" },
+        { "id": "node8", "x": 460, "y": 450, "radius": 22, "type": "relay", "security": 3, "name": "备份服务器" },
+        { "id": "target", "x": 620, "y": 300, "radius": 38, "type": "target", "security": 5, "name": "主数据中心" }
+      ],
+      "validLinks": [
+        { "from": "start", "to": "node1" },
+        { "from": "start", "to": "node2" },
+        { "from": "start", "to": "node3" },
+        { "from": "node1", "to": "node4" },
+        { "from": "node2", "to": "node4" },
+        { "from": "node2", "to": "node5" },
+        { "from": "node3", "to": "node5" },
+        { "from": "node4", "to": "node6" },
+        { "from": "node4", "to": "node7" },
+        { "from": "node5", "to": "node7" },
+        { "from": "node5", "to": "node8" },
+        { "from": "node6", "to": "target" },
+        { "from": "node7", "to": "target" },
+        { "from": "node8", "to": "target" }
+      ]
+    }
+  ]
+}
